@@ -1,0 +1,151 @@
+:root {
+  --rx-ink: #081d31;
+  --rx-navy: #102b46;
+  --rx-slate: #526b7e;
+  --rx-orange: #f36c21;
+  --rx-orange-dark: #b84712;
+  --rx-mist: #f3f7fa;
+  --rx-line: #dce5eb;
+  --rx-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --rx-shadow-soft: 0 24px 80px rgba(8, 29, 49, .11);
+}
+
+html {
+  scrollbar-color: var(--rx-orange) #e8eef2;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #e8eef2; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--rx-orange), var(--rx-orange-dark));
+  border: 3px solid #e8eef2;
+  border-radius: 999px;
+}
+
+body { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.rx-page {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+}
+
+.rx-page-hero {
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(243, 108, 33, .1), transparent 27%),
+    linear-gradient(rgba(16, 43, 70, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 43, 70, .035) 1px, transparent 1px);
+  background-size: auto, 72px 72px, 72px 72px;
+  background-position: center, center, center;
+}
+
+.rx-page-hero.bg-\[\#081d31\] {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(56, 116, 155, .2), transparent 34%),
+    linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+}
+
+.rx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+.rx-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.rx-button::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -45%;
+  z-index: -1;
+  width: 32%;
+  transform: translateX(-180%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .32), transparent);
+  transition: transform .8s var(--rx-ease-out);
+  pointer-events: none;
+}
+
+.rx-button:hover::before { transform: translateX(650%) skewX(-18deg); }
+.rx-button:active { transform: translateY(1px) scale(.985); }
+
+.rx-editorial-frame {
+  position: relative;
+  box-shadow: var(--rx-shadow-soft);
+}
+
+.rx-editorial-frame::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rx-editorial-frame::before {
+  content: "";
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  top: -10px;
+  right: -10px;
+  border-top: 2px solid var(--rx-orange);
+  border-right: 2px solid var(--rx-orange);
+  border-radius: 0 30px 0 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.rx-footer-word {
+  position: absolute;
+  left: 50%;
+  bottom: -0.24em;
+  transform: translateX(-50%);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .045);
+  font-size: clamp(8rem, 23vw, 25rem);
+  font-weight: 800;
+  line-height: .8;
+  letter-spacing: -.09em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rx-focus-ring:focus-visible {
+  outline: 2px solid var(--rx-orange);
+  outline-offset: 5px;
+  box-shadow: 0 0 0 8px rgba(243, 108, 33, .1);
+}
+
+@keyframes rx-ambient-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -12px, 0) rotate(1deg); }
+}
+
+.rx-ambient-float { animation: rx-ambient-float 7s ease-in-out infinite; }
+
+@media (max-width: 767px) {
+  .rx-grain { opacity: .018; }
+  .rx-editorial-frame::after { inset: 9px; border-radius: 18px; }
+  .rx-editorial-frame::before { width: 54px; height: 54px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-button::before { display: none; }
+  .rx-ambient-float { animation: none; }
+}

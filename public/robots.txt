@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /confirmation
+Disallow: /ja/confirmation
+
+Sitemap: https://rxlogix.com/sitemap.xml
